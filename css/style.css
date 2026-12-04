@@ -1,0 +1,199 @@
+/* =========================================
+   차곡 (Chagok) 공통 스타일
+   1. Reset
+   2. 색상 변수 (라이트)
+   3. 기본 요소
+   4. 헤더
+   5. 푸터
+   ========================================= */
+
+/* ---------- 1. Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+address {
+  font-style: normal;
+}
+
+/* ---------- 2. 색상 변수 (라이트 모드) ---------- */
+/* 다크모드는 3단계에서 body.dark 안에서 이 변수 값만 바꿔서 적용 */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-soft: #f1f5f9;
+  --color-text: #1e293b;
+  --color-text-sub: #64748b;
+  --color-primary: #1e3a8a;
+  --color-accent: #16a34a;
+  --color-border: #e2e8f0;
+  --color-on-primary: #ffffff;
+
+  --max-width: 1120px;
+  --header-height: 64px;
+}
+
+/* ---------- 3. 기본 요소 ---------- */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+main {
+  flex: 1;
+}
+
+/* ---------- 4. 헤더 ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--max-width);
+  height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.logo-en {
+  margin-left: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.gnb {
+  margin-left: auto;
+}
+
+.gnb-list {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.gnb-list a {
+  font-weight: 600;
+}
+
+.gnb-list a:hover {
+  color: var(--color-primary);
+}
+
+.gnb-list .gnb-cta {
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+}
+
+.gnb-list .gnb-cta:hover {
+  color: var(--color-on-primary);
+  opacity: 0.9;
+}
+
+.header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dark-toggle,
+.menu-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.125rem;
+}
+
+.dark-toggle:hover,
+.menu-toggle:hover {
+  background-color: var(--color-bg-soft);
+}
+
+/* 햄버거 버튼은 PC에서 숨김 → 3단계 미디어쿼리에서 모바일일 때 보이게 */
+.menu-toggle {
+  display: none;
+}
+
+/* ---------- 5. 푸터 ---------- */
+.footer {
+  background-color: var(--color-bg-soft);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+}
+
+.footer-logo {
+  margin-bottom: 12px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.footer-notice {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.footer-copy {
+  margin-top: 12px;
+}
