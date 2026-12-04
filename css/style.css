@@ -488,3 +488,121 @@ main {
   padding: 0 0 20px;
   color: var(--color-text-sub);
 }
+
+/* =========================================
+   12. 반응형
+   - PC      : 1024px 이상 (위의 기본 스타일)
+   - 태블릿  : 768px ~ 1023px
+   - 모바일  : 767px 이하 (GNB → 햄버거 메뉴)
+   ========================================= */
+
+/* ---------- 태블릿 (1023px 이하) ---------- */
+@media (max-width: 1023px) {
+  /* 서비스 카드 3열 → 2열 */
+  .service-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 후기 카드 3열 → 2열 */
+  .review-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 이용 방법 4칸 한 줄 → 2칸씩 두 줄 */
+  .process-list {
+    flex-wrap: wrap;
+  }
+
+  .process-step {
+    flex: 1 1 calc(50% - 10px);
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+  }
+}
+
+/* ---------- 모바일 (767px 이하) ---------- */
+@media (max-width: 767px) {
+  /* 서비스 카드 2열 → 1열 */
+  .service-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* 후기 카드 2열 → 1열 */
+  .review-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* 이용 방법 세로로 한 줄씩 */
+  .process-list {
+    flex-direction: column;
+  }
+
+  .service,
+  .process,
+  .review,
+  .faq {
+    padding: 64px 0;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-desc {
+    margin-bottom: 32px;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-text {
+    font-size: 1rem;
+  }
+
+  /* 햄버거 버튼 보이기 */
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-buttons {
+    margin-left: auto;
+  }
+
+  /* GNB는 숨겼다가 .open 클래스가 붙으면 헤더 아래로 펼침 */
+  .gnb {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-left: 0;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .gnb.open {
+    display: block;
+  }
+
+  .gnb-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px 20px;
+  }
+
+  .gnb-list a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .gnb-list .gnb-cta {
+    margin-top: 12px;
+    border-bottom: none;
+    text-align: center;
+  }
+}
