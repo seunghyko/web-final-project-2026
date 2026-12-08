@@ -37,7 +37,99 @@
   </header>
 
   <main>
-    <!-- 4단계에서 1:1 재무 상담 예약 폼 추가 -->
+    <!-- 1:1 재무 상담 예약 : 왼쪽 안내 + 오른쪽 폼 (모바일은 위아래) -->
+    <section class="contact" id="contact">
+      <div class="inner contact-inner">
+        <div class="contact-intro">
+          <p class="contact-label">1:1 재무 상담 예약</p>
+          <h1 class="contact-title">첫 상담은<br>무료로 시작해요</h1>
+          <p class="contact-text">원하는 날짜와 상담 분야를 남겨 주세요. 담당 상담사가 예약 내용을 확인하고 메일로 안내해 드려요.</p>
+
+          <ul class="contact-info">
+            <li>
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <div>
+                <strong>상담 시간</strong>
+                <span>평일 10:00 ~ 18:00 (주말·공휴일 휴무)</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-video" aria-hidden="true"></i>
+              <div>
+                <strong>상담 방식</strong>
+                <span>30분 화상 상담, 하루 전 접속 방법 안내</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <div>
+                <strong>상담 후</strong>
+                <span>월별 저축 계획표를 메일로 보내 드려요</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- novalidate : 브라우저 기본 말풍선 대신 JS로 칸 아래에 에러 메시지를 보여주기 위해 -->
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">이름 <span class="required">필수</span></label>
+              <input type="text" id="name" name="name" placeholder="예: 김차곡" autocomplete="name" aria-describedby="nameError">
+              <p class="error-msg" id="nameError" aria-live="polite"></p>
+            </div>
+            <div class="form-group">
+              <label for="email">이메일 <span class="required">필수</span></label>
+              <input type="email" id="email" name="email" placeholder="예: chagok@example.com" autocomplete="email" aria-describedby="emailError">
+              <p class="error-msg" id="emailError" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">연락처 <span class="required">필수</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" autocomplete="tel" aria-describedby="phoneError">
+              <p class="error-msg" id="phoneError" aria-live="polite"></p>
+            </div>
+            <div class="form-group">
+              <label for="date">상담 희망일 <span class="required">필수</span></label>
+              <input type="text" id="date" name="date" placeholder="날짜를 선택해 주세요" autocomplete="off" aria-describedby="dateError">
+              <p class="error-msg" id="dateError" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="field">상담 분야 <span class="required">필수</span></label>
+            <select id="field" name="field" aria-describedby="fieldError">
+              <option value="">상담 분야를 선택해 주세요</option>
+              <option value="saving">목표 저축</option>
+              <option value="budget">지출 관리</option>
+              <option value="invest">첫 투자</option>
+              <option value="etc">기타</option>
+            </select>
+            <p class="error-msg" id="fieldError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="message">문의 내용 <span class="optional">선택</span></label>
+            <textarea id="message" name="message" rows="5" maxlength="500" placeholder="지금 고민하고 있는 점을 자유롭게 적어 주세요. (500자 이내)" aria-describedby="messageError"></textarea>
+            <p class="error-msg" id="messageError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group form-agree">
+            <div class="agree-box">
+              <input type="checkbox" id="agree" name="agree" aria-describedby="agreeError">
+              <label for="agree">개인정보 수집·이용에 동의합니다 <span class="required">필수</span></label>
+              <button type="button" class="agree-more">전문 보기</button>
+            </div>
+            <p class="error-msg" id="agreeError" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">상담 예약하기</button>
+          <p class="form-notice">학습용 가상 서비스로, 입력한 내용은 실제로 전송되지 않아요.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <!-- 공통 푸터 -->
