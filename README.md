@@ -2,6 +2,10 @@
 
 > 기초웹개발론 기말 프로젝트 · Responsive Brand Website
 > 주제: **기업·서비스** (가상 브랜드)
+>
+> 🔗 배포 주소 (GitHub Pages, `dev` 브랜치): https://seunghyko.github.io/web-final-project-2026/
+>
+> 코드 설명 문항은 [9. 코드 설명](#9-코드-설명)에 있습니다.
 
 ---
 
@@ -207,3 +211,185 @@
 
 브랜치 전략: `main`(기획서 첫 커밋) / `dev`(모든 작업 · 최종 제출). 페이지별·기능별로 나눠 코드 커밋 5개 이상
 (예: `[html] 공통 헤더·푸터`, `[css] 반응형 레이아웃`, `[js] 다크모드 토글`, `[js] 문의 폼 검증·모달`, `[lib] Swiper·Flatpickr 적용`)
+
+---
+
+## 9. 코드 설명
+
+### 문항 1. 다크모드 — 버튼을 누르면 화면 색이 어떻게 바뀌는가
+
+**한 줄 요약:** 헤더의 `.dark-toggle` 버튼 `click` → `toggleDarkMode()` 실행 → `<body>`에 `dark` 클래스 추가·제거 → CSS `body.dark`가 색상 변수 값을 바꿔 페이지 전체 색이 바뀝니다.
+
+**① 이벤트 대상과 종류** — `js/common.js`
+
+두 페이지(`index.html`, `contact.html`) 헤더에 같은 버튼이 있고, 두 페이지 모두 `js/common.js`를 불러오기 때문에 한 번 작성한 코드가 양쪽에서 동작합니다.
+
+```html
+<!-- index.html, contact.html 헤더 -->
+<button type="button" class="dark-toggle" aria-label="다크모드 전환">
+  <i class="fa-solid fa-moon" aria-hidden="true"></i>
+</button>
+```
+
+```js
+// js/common.js
+const darkToggle = document.querySelector('.dark-toggle');    // 버튼
+const darkIcon = document.querySelector('.dark-toggle i');    // 버튼 안 아이콘
+
+darkToggle.addEventListener('click', toggleDarkMode);
+```
+
+- 이벤트 대상: `.dark-toggle` 버튼
+- 이벤트 종류: `click`
+- 연결 함수: `toggleDarkMode`
+
+**② 함수 동작과 classList 처리**
+
+```js
+function toggleDarkMode() {
+  document.body.classList.toggle('dark');
+
+  darkIcon.classList.toggle('fa-moon');
+  darkIcon.classList.toggle('fa-sun');
+
+  if (document.body.classList.contains('dark')) {
+    darkToggle.setAttribute('aria-label', '라이트모드 전환');
+  } else {
+    darkToggle.setAttribute('aria-label', '다크모드 전환');
+  }
+}
+```
+
+| 줄 | 하는 일 |
+|---|---|
+| `document.body.classList.toggle('dark')` | `<body>`에 `dark` 클래스가 없으면 붙이고, 있으면 뗍니다. 화면 색을 바꾸는 핵심 한 줄입니다. |
+| `darkIcon.classList.toggle('fa-moon')` / `('fa-sun')` | 아이콘의 두 클래스를 동시에 뒤집어서 달(🌙) ↔ 해(☀️) 아이콘이 서로 바뀝니다. |
+| `if (document.body.classList.contains('dark'))` | 지금 다크모드인지 `dark` 클래스가 있는지로 확인하고, 스크린리더가 읽는 버튼 설명(`aria-label`)을 다음 동작에 맞게 바꿉니다. |
+
+JS는 색 값을 직접 바꾸지 않고 **클래스 하나만** 바꿉니다. 실제 색은 CSS가 정합니다.
+
+**③ CSS `body.dark`의 원리** — `css/style.css` 2번(색상 변수)
+
+```css
+/* 라이트 모드 (기본값) */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1e293b;
+  --color-primary: #1e3a8a;
+  /* ... */
+}
+
+/* body에 dark 클래스가 붙으면 같은 이름의 변수 값만 바뀜 */
+body.dark {
+  --color-bg: #0f172a;
+  --color-text: #e2e8f0;
+  --color-primary: #60a5fa;
+  /* ... */
+  color-scheme: dark;
+}
+
+/* 실제 요소들은 색을 직접 쓰지 않고 변수로만 씀 */
+body {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: background-color 0.3s, color 0.3s;
+}
+```
+
+- 색은 모두 `:root`에 **CSS 변수**로 정의하고, 각 요소는 `var(--color-bg)`처럼 변수 이름으로만 색을 씁니다.
+- `<body>`에 `dark` 클래스가 붙으면 `body.dark` 선택자가 적용되어 **변수 값만** 어두운 색으로 덮어씁니다. 변수는 자식 요소에게 상속되므로, `var(--color-...)`를 쓰는 헤더·카드·폼·푸터의 색이 한 번에 바뀝니다.
+- 클래스가 빠지면 `body.dark`가 더 이상 적용되지 않아 `:root`의 라이트 값으로 돌아갑니다.
+- `transition`으로 색이 0.3초 동안 부드럽게 바뀌고, `color-scheme: dark`로 select 목록·스크롤바 같은 브라우저 기본 부품도 어둡게 바뀝니다.
+- 라이브러리가 만드는 날짜 달력(Flatpickr)은 기본 색이 흰색이라, `body.dark .flatpickr-calendar { background-color: var(--color-bg-soft); }`처럼 `body.dark`로 시작하는 선택자로 같은 변수를 적용했습니다.
+- 다크모드 상태는 저장하지 않으므로 새로고침하거나 다른 페이지로 이동하면 라이트 모드로 돌아갑니다.
+
+---
+
+### 문항 2. 반응형 — 서비스 카드 영역
+
+**① HTML 구조** — `index.html`의 서비스 소개 섹션
+
+```html
+<section class="service" id="service">
+  <div class="inner" data-aos="fade-up">
+    <h2 class="section-title">차곡이 도와드리는 일</h2>
+    <p class="section-desc">...</p>
+
+    <ul class="service-list">
+      <li class="service-card">
+        <img src="images/service-saving.jpg" alt="..." class="service-img">
+        <div class="service-body">
+          <h3 class="service-name">목표 저축 설계</h3>
+          <p class="service-text">...</p>
+        </div>
+      </li>
+      <!-- 같은 구조의 li.service-card가 2개 더 : 지출 습관 분석, 1:1 재무 상담 -->
+    </ul>
+  </div>
+</section>
+```
+
+- 카드 3개가 같은 종류의 목록이라 `<ul>` 하나에 `<li>` 3개로 묶었습니다.
+- 반응형으로 바뀌는 대상은 카드들을 감싸는 **`ul.service-list`** 입니다. 카드(`li.service-card`) 자체의 CSS는 바꾸지 않고, 부모의 열 개수만 바꿉니다.
+
+**② 기본(PC) 스타일** — `css/style.css` 8번
+
+```css
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+```
+
+- `display: grid`로 격자를 만들고 `grid-template-columns: repeat(3, 1fr)`로 **같은 너비의 열 3개**를 만듭니다. `1fr`은 남은 공간을 1씩 나눠 가지라는 뜻이라 화면 너비가 바뀌어도 세 카드가 항상 같은 너비가 됩니다.
+- 이미지는 `width: 100%`라 카드 너비를 따라 늘고 줄며, `object-fit: cover`로 비율이 찌그러지지 않고 잘려서 높이 200px를 채웁니다.
+
+**③ 미디어쿼리 조건과 바뀌는 속성** — `css/style.css` 15번
+
+```css
+/* 태블릿 (1023px 이하) */
+@media (max-width: 1023px) {
+  .service-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 모바일 (767px 이하) */
+@media (max-width: 767px) {
+  .service-list {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+PC 화면을 기준으로 먼저 만들고, 화면이 **좁아질 때** 덮어쓰는 방식(`max-width`)입니다. 바뀌는 속성은 `grid-template-columns` 하나입니다.
+
+**④ 화면 변화**
+
+| 화면 너비 | 적용되는 규칙 | `grid-template-columns` | 화면 모습 |
+|---|---|---|---|
+| 1024px 이상 (PC) | 기본 `.service-list` | `repeat(3, 1fr)` | 카드 3개가 한 줄에 나란히 |
+| 768px ~ 1023px (태블릿) | `@media (max-width: 1023px)` | `repeat(2, 1fr)` | 한 줄에 2개, 세 번째 카드는 다음 줄 왼쪽으로 |
+| 767px 이하 (모바일) | `@media (max-width: 767px)` | `1fr` | 카드가 화면 너비를 꽉 채워 한 줄에 1개씩 세로로 |
+
+- 767px 이하에서는 두 미디어쿼리가 모두 맞지만, 767px 규칙이 CSS 파일에서 **더 아래에** 있어서 나중 규칙인 `1fr`이 적용됩니다.
+- 같은 767px 구간에서 헤더 메뉴(`.gnb`)는 숨겨지고 햄버거 버튼(`.menu-toggle`)이 나타납니다.
+- 이용 후기 슬라이더(Swiper)도 `breakpoints` 옵션을 같은 기준(768px·1024px)으로 맞춰 1장·2장·3장씩 보여줍니다.
+
+---
+
+## 10. 기획 대비 변경 사항
+
+| 기획 | 실제 구현 | 이유 |
+|---|---|---|
+| 메인 3번 섹션: 적금 이자 계산기 | **이용 방법 4단계** 섹션(`section.process`)으로 대체 | 계산기에 필요한 JS 문법이 수업 범위를 넘어, 교수님 확인 전까지 보류했습니다. 계산식·정수 계산 원칙·테스트 값은 5-1에 그대로 남겨 두었습니다. |
+| `main.js`: 계산기, Swiper, AOS | `main.js`: Swiper, AOS | 위와 같은 이유 |
+| 폼 필수 5개 | 필수 6개 (이름·이메일·연락처·희망일·분야·동의) + 문의 내용 500자 제한 | 상담 분야 선택도 필수로 처리 |
+| 후기 섹션 디자인 | 다크모드용 배경 변수 `--color-highlight-bg` 추가 | 다크모드에서 버튼 색(`--color-primary`)이 밝아지면 같은 변수를 쓰던 후기 배경의 흰 글자가 안 읽혀서 분리 |
