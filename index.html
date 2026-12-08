@@ -8,6 +8,9 @@
   <!-- 폰트: Pretendard / 아이콘: Font Awesome -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- 라이브러리 CSS : Swiper(후기 슬라이더), AOS(스크롤 등장 효과) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -50,7 +53,7 @@
 
     <!-- 2. 서비스 소개 : 3열 카드 그리드 (README 문항 2 설명 영역) -->
     <section class="service" id="service">
-      <div class="inner">
+      <div class="inner" data-aos="fade-up">
         <h2 class="section-title">차곡이 도와드리는 일</h2>
         <p class="section-desc">처음 돈을 모으는 사람에게 꼭 필요한 세 가지만 담았어요.</p>
 
@@ -82,7 +85,7 @@
 
     <!-- 3. 이용 방법 : 번호가 붙은 4단계 흐름 -->
     <section class="process" id="process">
-      <div class="inner">
+      <div class="inner" data-aos="fade-up">
         <h2 class="section-title">상담은 이렇게 진행돼요</h2>
         <p class="section-desc">예약부터 계획표를 받기까지 4단계면 충분해요.</p>
 
@@ -111,55 +114,66 @@
       </div>
     </section>
 
-    <!-- 4. 이용 후기 : 후기 카드 목록 (5단계에서 Swiper 슬라이더로 변경) -->
+    <!-- 4. 이용 후기 : Swiper 슬라이더 (.swiper > .swiper-wrapper > .swiper-slide) -->
     <section class="review" id="review">
-      <div class="inner">
+      <div class="inner" data-aos="fade-up">
         <h2 class="section-title">먼저 시작한 분들의 이야기</h2>
         <p class="section-desc">차곡과 함께 첫 저축을 시작한 사회초년생들의 후기예요.</p>
 
-        <ul class="review-list">
-          <li class="review-card">
-            <p class="review-text">월급이 들어오면 며칠 만에 사라졌는데, 상담 후 월급날 바로 적금으로 빠져나가게 바꿨어요. 6개월 만에 처음으로 300만 원을 모았어요.</p>
-            <div class="review-author">
-              <span class="review-avatar" aria-hidden="true">김</span>
-              <p class="review-name">김○○ · 입사 2년 차</p>
-            </div>
-          </li>
-          <li class="review-card">
-            <p class="review-text">지출을 세 가지로 나눠 보니 배달비가 생각보다 컸어요. 무작정 아끼는 게 아니라 줄일 곳만 줄이니까 오래 유지할 수 있었어요.</p>
-            <div class="review-author">
-              <span class="review-avatar" aria-hidden="true">이</span>
-              <p class="review-name">이○○ · 입사 1년 차</p>
-            </div>
-          </li>
-          <li class="review-card">
-            <p class="review-text">전세 자금을 언제까지 얼마나 모아야 하는지 막막했는데, 기간별 목표 금액을 숫자로 받으니 마음이 편해졌어요.</p>
-            <div class="review-author">
-              <span class="review-avatar" aria-hidden="true">박</span>
-              <p class="review-name">박○○ · 입사 3년 차</p>
-            </div>
-          </li>
-          <li class="review-card">
-            <p class="review-text">재테크는 어렵다고만 생각했는데, 상담사분이 용어부터 쉽게 설명해 주셔서 첫 적금 상품을 스스로 비교해 볼 수 있었어요.</p>
-            <div class="review-author">
-              <span class="review-avatar" aria-hidden="true">최</span>
-              <p class="review-name">최○○ · 입사 1년 차</p>
-            </div>
-          </li>
-          <li class="review-card">
-            <p class="review-text">비상금 통장을 따로 만들라는 조언이 제일 도움이 됐어요. 갑자기 병원비가 나갔을 때도 적금을 깨지 않아도 됐어요.</p>
-            <div class="review-author">
-              <span class="review-avatar" aria-hidden="true">정</span>
-              <p class="review-name">정○○ · 입사 2년 차</p>
-            </div>
-          </li>
-        </ul>
+        <div class="swiper review-swiper">
+          <ul class="swiper-wrapper review-list">
+            <li class="swiper-slide review-card">
+              <p class="review-text">월급이 들어오면 며칠 만에 사라졌는데, 상담 후 월급날 바로 적금으로 빠져나가게 바꿨어요. 6개월 만에 처음으로 300만 원을 모았어요.</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">김</span>
+                <p class="review-name">김○○ · 입사 2년 차</p>
+              </div>
+            </li>
+            <li class="swiper-slide review-card">
+              <p class="review-text">지출을 세 가지로 나눠 보니 배달비가 생각보다 컸어요. 무작정 아끼는 게 아니라 줄일 곳만 줄이니까 오래 유지할 수 있었어요.</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">이</span>
+                <p class="review-name">이○○ · 입사 1년 차</p>
+              </div>
+            </li>
+            <li class="swiper-slide review-card">
+              <p class="review-text">전세 자금을 언제까지 얼마나 모아야 하는지 막막했는데, 기간별 목표 금액을 숫자로 받으니 마음이 편해졌어요.</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">박</span>
+                <p class="review-name">박○○ · 입사 3년 차</p>
+              </div>
+            </li>
+            <li class="swiper-slide review-card">
+              <p class="review-text">재테크는 어렵다고만 생각했는데, 상담사분이 용어부터 쉽게 설명해 주셔서 첫 적금 상품을 스스로 비교해 볼 수 있었어요.</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">최</span>
+                <p class="review-name">최○○ · 입사 1년 차</p>
+              </div>
+            </li>
+            <li class="swiper-slide review-card">
+              <p class="review-text">비상금 통장을 따로 만들라는 조언이 제일 도움이 됐어요. 갑자기 병원비가 나갔을 때도 적금을 깨지 않아도 됐어요.</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">정</span>
+                <p class="review-name">정○○ · 입사 2년 차</p>
+              </div>
+            </li>
+            <li class="swiper-slide review-card">
+              <p class="review-text">목표를 "1년 뒤 여행 자금 400만 원"처럼 구체적으로 정하니까 매달 얼마씩 넣어야 하는지 바로 보였어요. 중간에 포기하지 않고 채웠어요.</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">한</span>
+                <p class="review-name">한○○ · 입사 1년 차</p>
+              </div>
+            </li>
+          </ul>
+          <!-- 페이지 표시 점 (Swiper가 채움) -->
+          <div class="swiper-pagination"></div>
+        </div>
       </div>
     </section>
 
     <!-- 5. 자주 묻는 질문 : 1열 아코디언 (details·summary) -->
     <section class="faq" id="faq">
-      <div class="inner">
+      <div class="inner" data-aos="fade-up">
         <h2 class="section-title">자주 묻는 질문</h2>
         <p class="section-desc">상담 전에 많이 물어보시는 내용을 모았어요.</p>
 
@@ -198,6 +212,10 @@
       <p class="footer-copy">© 2026 Chagok · 기초웹개발론 기말 프로젝트</p>
     </div>
   </footer>
+  <!-- 라이브러리 JS → 공통 JS → 메인 페이지 JS 순서 (라이브러리를 먼저 불러와야 main.js에서 쓸 수 있음) -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

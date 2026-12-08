@@ -419,10 +419,19 @@ main {
   opacity: 0.85;
 }
 
-.review-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+/* Swiper 슬라이더 : 한 화면에 보이는 카드 수(3·2·1장)는 main.js의 breakpoints가 정함 */
+.review-swiper {
+  padding-bottom: 48px; /* 카드 아래에 페이지 표시 점이 들어갈 자리 */
+
+  /* Swiper가 제공하는 CSS 변수로 점 색을 흰색으로 (네이비 배경 위) */
+  --swiper-pagination-color: #ffffff;
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.4;
+}
+
+/* 글 길이가 달라도 카드 높이를 같게 */
+.review-swiper .swiper-slide {
+  height: auto;
 }
 
 .review-card {
@@ -654,6 +663,17 @@ main {
   border-color: var(--color-error);
 }
 
+/* Flatpickr가 붙은 상담 희망일 칸 : 직접 타이핑 대신 달력에서 고름 */
+.form-group input.flatpickr-input {
+  cursor: pointer;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+  border-color: #1e3a8a;
+  background-color: #1e3a8a;
+}
+
 .error-msg {
   margin-top: 6px;
   font-size: 0.875rem;
@@ -799,11 +819,6 @@ body.modal-open {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* 후기 카드 3열 → 2열 */
-  .review-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   /* 이용 방법 4칸 한 줄 → 2칸씩 두 줄 */
   .process-list {
     flex-wrap: wrap;
@@ -827,11 +842,6 @@ body.modal-open {
 @media (max-width: 767px) {
   /* 서비스 카드 2열 → 1열 */
   .service-list {
-    grid-template-columns: 1fr;
-  }
-
-  /* 후기 카드 2열 → 1열 */
-  .review-list {
     grid-template-columns: 1fr;
   }
 

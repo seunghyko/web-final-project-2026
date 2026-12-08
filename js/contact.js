@@ -4,6 +4,7 @@
 // 2. 에러 표시·지우기 함수
 // 3. 폼 검증 (제출 버튼 클릭 시)
 // 4. 모달 열기·닫기
+// 5. Flatpickr : 상담 희망일 달력
 // =========================================
 
 // ---------- 1. 요소 가져오기 ----------
@@ -186,4 +187,19 @@ document.addEventListener('keydown', function (event) {
     closeModal(successModal);
     closeModal(privacyModal);
   }
+});
+
+// ---------- 5. Flatpickr ----------
+// 상담 희망일 칸을 달력으로 바꿈 (옵션은 Flatpickr 공식 문서 기준)
+flatpickr('#date', {
+  locale: 'ko',               // 한국어 달력 (ko.js)
+  dateFormat: 'Y-m-d',        // 2026-12-21 형식
+  minDate: 'today',           // 오늘 이전 날짜는 고를 수 없음
+  disableMobile: true,        // 모바일에서도 이 달력을 써서 주말 막기가 적용되게
+  disable: [
+    // 상담은 평일만 가능 : 일요일(0)과 토요일(6)이면 true → 선택 불가
+    function (date) {
+      return date.getDay() === 0 || date.getDay() === 6;
+    },
+  ],
 });
