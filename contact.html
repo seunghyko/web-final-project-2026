@@ -130,6 +130,31 @@
         </form>
       </div>
     </section>
+
+    <!-- 예약 완료 모달 : 평소엔 숨김, JS가 open 클래스를 붙이면 보임 -->
+    <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="modal-box">
+        <i class="fa-solid fa-circle-check modal-icon" aria-hidden="true"></i>
+        <h2 class="modal-title" id="successTitle">상담 예약이 접수됐어요</h2>
+        <p class="modal-summary" id="successSummary"></p>
+        <p class="modal-text">상담 하루 전에 화상 상담 접속 방법을 메일로 안내해 드려요.<br>(학습용 가상 서비스라 실제 메일은 발송되지 않아요.)</p>
+        <button type="button" class="btn btn-primary modal-close" id="successClose">확인</button>
+      </div>
+    </div>
+
+    <!-- 개인정보 수집·이용 동의 전문 모달 -->
+    <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+      <div class="modal-box modal-box-wide">
+        <h2 class="modal-title" id="privacyTitle">개인정보 수집·이용 동의</h2>
+        <ul class="privacy-list">
+          <li><strong>수집 항목</strong> 이름, 이메일, 연락처, 상담 희망일, 상담 분야, 문의 내용</li>
+          <li><strong>이용 목적</strong> 상담 예약 확인, 상담 일정 안내, 상담 진행</li>
+          <li><strong>보유 기간</strong> 상담 종료 후 1년 보관 뒤 파기</li>
+          <li><strong>동의 거부</strong> 동의하지 않을 수 있으며, 이 경우 상담 예약이 어려워요.</li>
+        </ul>
+        <button type="button" class="btn btn-primary modal-close" id="privacyClose">확인</button>
+      </div>
+    </div>
   </main>
 
   <!-- 공통 푸터 -->
@@ -142,5 +167,6 @@
     </div>
   </footer>
   <script src="js/common.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 </html>
