@@ -1,7 +1,7 @@
 /* =========================================
    차곡 (Chagok) 공통 스타일
    1. Reset
-   2. 색상 변수 (라이트)
+   2. 색상 변수 (라이트 · 다크)
    3. 기본 요소
    4. 헤더
    5. 푸터
@@ -49,8 +49,8 @@ address {
   font-style: normal;
 }
 
-/* ---------- 2. 색상 변수 (라이트 모드) ---------- */
-/* 다크모드는 3단계에서 body.dark 안에서 이 변수 값만 바꿔서 적용 */
+/* ---------- 2. 색상 변수 ---------- */
+/* 라이트 모드 (기본값) */
 :root {
   --color-bg: #ffffff;
   --color-bg-soft: #f1f5f9;
@@ -59,10 +59,25 @@ address {
   --color-primary: #1e3a8a;
   --color-accent: #16a34a;
   --color-border: #e2e8f0;
-  --color-on-primary: #ffffff;
+  --color-on-primary: #ffffff;   /* primary·accent 배경 위 글자색 */
+  --color-highlight-bg: #1e3a8a; /* 이용 후기 섹션 배경 */
 
   --max-width: 1120px;
   --header-height: 64px;
+}
+
+/* 다크 모드 : JS가 body에 dark 클래스를 붙이면 변수 값만 바뀜
+   → var(--color-...)를 쓰는 모든 곳의 색이 한 번에 바뀜 */
+body.dark {
+  --color-bg: #0f172a;
+  --color-bg-soft: #1e293b;
+  --color-text: #e2e8f0;
+  --color-text-sub: #94a3b8;
+  --color-primary: #60a5fa;
+  --color-accent: #4ade80;
+  --color-border: #334155;
+  --color-on-primary: #0f172a;   /* 밝아진 버튼 위에서는 어두운 글자 */
+  --color-highlight-bg: #172554;
 }
 
 /* ---------- 3. 기본 요소 ---------- */
@@ -388,13 +403,13 @@ main {
 
 /* ---------- 10. 이용 후기 : 말풍선 카드 + 이니셜 아바타 ---------- */
 .review {
-  background-color: var(--color-primary);
+  background-color: var(--color-highlight-bg);
 }
 
-/* 네이비 배경 위라서 제목·설명은 흰색 */
+/* 라이트·다크 모두 짙은 네이비 배경이라 제목·설명은 흰색으로 고정 */
 .review .section-title,
 .review .section-desc {
-  color: var(--color-on-primary);
+  color: #ffffff;
 }
 
 .review .section-desc {
