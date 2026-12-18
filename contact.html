@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="차곡(Chagok) 1:1 재무 상담 예약 페이지입니다. 이름, 연락처, 상담 희망일을 남기면 상담을 예약할 수 있습니다.">
+  <title>상담 예약 | 차곡 Chagok</title>
+  <!-- 폰트: Pretendard / 아이콘: Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- 라이브러리 CSS : Flatpickr(상담 희망일 달력) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 공통 헤더 -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">차곡<span class="logo-en">Chagok</span></a>
+
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul class="gnb-list">
+          <li><a href="index.html#service">서비스</a></li>
+          <li><a href="index.html#review">이용 후기</a></li>
+          <li><a href="index.html#faq">자주 묻는 질문</a></li>
+          <li><a href="contact.html" class="gnb-cta" aria-current="page">문의하기</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-buttons">
+        <button type="button" class="dark-toggle" aria-label="다크모드 전환">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="menu-toggle" aria-label="메뉴 열기">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1:1 재무 상담 예약 : 왼쪽 안내 + 오른쪽 폼 (모바일은 위아래) -->
+    <section class="contact" id="contact">
+      <div class="inner contact-inner">
+        <div class="contact-intro">
+          <p class="contact-label">1:1 재무 상담 예약</p>
+          <h1 class="contact-title">첫 상담은<br>무료로 시작해요</h1>
+          <p class="contact-text">원하는 날짜와 상담 분야를 남겨 주세요. 담당 상담사가 예약 내용을 확인하고 메일로 안내해 드려요.</p>
+
+          <ul class="contact-info">
+            <li>
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <div>
+                <strong>상담 시간</strong>
+                <span>평일 10:00 ~ 18:00 (주말·공휴일 휴무)</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-video" aria-hidden="true"></i>
+              <div>
+                <strong>상담 방식</strong>
+                <span>30분 화상 상담, 하루 전 접속 방법 안내</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <div>
+                <strong>상담 후</strong>
+                <span>월별 저축 계획표를 메일로 보내 드려요</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- novalidate : 브라우저 기본 말풍선 대신 JS로 칸 아래에 에러 메시지를 보여주기 위해 -->
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">이름 <span class="required">필수</span></label>
+              <input type="text" id="name" name="name" placeholder="예: 김차곡" autocomplete="name" aria-describedby="nameError">
+              <p class="error-msg" id="nameError" aria-live="polite"></p>
+            </div>
+            <div class="form-group">
+              <label for="email">이메일 <span class="required">필수</span></label>
+              <input type="email" id="email" name="email" placeholder="예: chagok@example.com" autocomplete="email" aria-describedby="emailError">
+              <p class="error-msg" id="emailError" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">연락처 <span class="required">필수</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" autocomplete="tel" aria-describedby="phoneError">
+              <p class="error-msg" id="phoneError" aria-live="polite"></p>
+            </div>
+            <div class="form-group">
+              <label for="date">상담 희망일 <span class="required">필수</span></label>
+              <input type="text" id="date" name="date" placeholder="날짜를 선택해 주세요" autocomplete="off" aria-describedby="dateError">
+              <p class="error-msg" id="dateError" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="field">상담 분야 <span class="required">필수</span></label>
+            <select id="field" name="field" aria-describedby="fieldError">
+              <option value="">상담 분야를 선택해 주세요</option>
+              <option value="saving">목표 저축</option>
+              <option value="budget">지출 관리</option>
+              <option value="invest">첫 투자</option>
+              <option value="etc">기타</option>
+            </select>
+            <p class="error-msg" id="fieldError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="message">문의 내용 <span class="optional">선택</span></label>
+            <textarea id="message" name="message" rows="5" maxlength="500" placeholder="지금 고민하고 있는 점을 자유롭게 적어 주세요. (500자 이내)" aria-describedby="messageError"></textarea>
+            <p class="error-msg" id="messageError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group form-agree">
+            <div class="agree-box">
+              <input type="checkbox" id="agree" name="agree" aria-describedby="agreeError">
+              <label for="agree">개인정보 수집·이용에 동의합니다 <span class="required">필수</span></label>
+              <button type="button" class="agree-more">전문 보기</button>
+            </div>
+            <p class="error-msg" id="agreeError" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">상담 예약하기</button>
+          <p class="form-notice">학습용 가상 서비스로, 입력한 내용은 실제로 전송되지 않아요.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 예약 완료 모달 : 평소엔 숨김, JS가 open 클래스를 붙이면 보임 -->
+    <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="modal-box">
+        <i class="fa-solid fa-circle-check modal-icon" aria-hidden="true"></i>
+        <h2 class="modal-title" id="successTitle">상담 예약이 접수됐어요</h2>
+        <p class="modal-summary" id="successSummary"></p>
+        <p class="modal-text">상담 하루 전에 화상 상담 접속 방법을 메일로 안내해 드려요.<br>(학습용 가상 서비스라 실제 메일은 발송되지 않아요.)</p>
+        <button type="button" class="btn btn-primary modal-close" id="successClose">확인</button>
+      </div>
+    </div>
+
+    <!-- 개인정보 수집·이용 동의 전문 모달 -->
+    <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+      <div class="modal-box modal-box-wide">
+        <h2 class="modal-title" id="privacyTitle">개인정보 수집·이용 동의</h2>
+        <ul class="privacy-list">
+          <li><strong>수집 항목</strong> 이름, 이메일, 연락처, 상담 희망일, 상담 분야, 문의 내용</li>
+          <li><strong>이용 목적</strong> 상담 예약 확인, 상담 일정 안내, 상담 진행</li>
+          <li><strong>보유 기간</strong> 상담 종료 후 1년 보관 뒤 파기</li>
+          <li><strong>동의 거부</strong> 동의하지 않을 수 있으며, 이 경우 상담 예약이 어려워요.</li>
+        </ul>
+        <button type="button" class="btn btn-primary modal-close" id="privacyClose">확인</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 공통 푸터 -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-logo">차곡 <span class="logo-en">Chagok</span></p>
+      <p class="footer-notice">본 사이트는 학습용 가상 서비스입니다. 실제 금융 상품을 판매하거나 상담 신청을 접수하지 않습니다.</p>
+      <address class="footer-contact">상담 시간 평일 10:00 ~ 18:00 · help@chagok.example</address>
+      <p class="footer-copy">© 2026 Chagok · 기초웹개발론 기말 프로젝트</p>
+    </div>
+  </footer>
+  <!-- 라이브러리 JS(Flatpickr + 한국어) → 공통 JS → 문의 페이지 JS 순서 -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ko.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
